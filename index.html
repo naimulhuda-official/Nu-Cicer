@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NuCicer — Better Crops, by Design</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8632A;
+    --orange-light: #F5884D;
+    --orange-pale: #FDF0E8;
+    --dark: #1A1A17;
+    --dark-2: #2C2C27;
+    --dark-3: #3E3E38;
+    --mid: #6B6B62;
+    --light: #F5F4F0;
+    --light-2: #ECEAE3;
+    --white: #FAFAF8;
+    --text: #1A1A17;
+    --text-muted: #6B6B62;
+    --border: rgba(26,26,23,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem; height: 68px;
+    background: rgba(250,250,248,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--orange);
+    text-decoration: none; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .logo span { color: var(--dark); }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+  .nav-links a {
+    text-decoration: none; color: var(--text);
+    font-size: 0.875rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    opacity: 0.7; transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a.active { opacity: 1; color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: white !important;
+    opacity: 1 !important; padding: 0.5rem 1.25rem;
+    border-radius: 4px; font-size: 0.8rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #d0561f !important; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 68px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* ── HOME HERO ── */
+  .hero {
+    min-height: calc(100vh - 68px);
+    display: flex; align-items: center;
+    background: var(--dark);
+    position: relative; overflow: hidden;
+    padding: 0 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(232,99,42,0.15) 0%, transparent 60%);
+  }
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1; color: var(--white);
+    margin-bottom: 1.5rem; letter-spacing: -0.02em;
+  }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero p {
+    font-size: 1.15rem; color: rgba(250,250,248,0.65);
+    max-width: 500px; margin-bottom: 2.5rem; font-weight: 300;
+    line-height: 1.7;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--orange); color: white;
+    padding: 0.875rem 2rem; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary:hover { background: #d0561f; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1.5px solid var(--orange); color: var(--orange);
+    padding: 0.875rem 2rem; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; cursor: pointer; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { background: var(--orange); color: white; }
+
+  /* Stats strip */
+  .stats-strip {
+    background: var(--orange);
+    padding: 2.5rem 4rem;
+  }
+  .stats-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: white;
+    line-height: 1; display: block;
+  }
+  .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 0.4rem; font-weight: 400; }
+
+  /* Feature grid */
+  .grid-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: var(--border);
+  }
+  .feat-card {
+    background: var(--white); padding: 2.5rem;
+  }
+  .feat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem; color: var(--light-2);
+    display: block; line-height: 1; margin-bottom: 1rem;
+  }
+  .feat-card h3 {
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem;
+    color: var(--dark);
+  }
+  .feat-card p { color: var(--text-muted); font-size: 0.925rem; line-height: 1.65; }
+  .feat-icon {
+    width: 40px; height: 40px; background: var(--orange-pale);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin-bottom: 1.25rem;
+    color: var(--orange); font-size: 1.1rem;
+  }
+
+  /* ── HEADING STYLES ── */
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 1rem; font-weight: 500;
+  }
+  h2.display {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15; letter-spacing: -0.02em;
+    color: var(--dark);
+  }
+  h2.display em { color: var(--orange); font-style: italic; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--dark); padding: 5rem 4rem;
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .cta-band p { color: rgba(250,250,248,0.6); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-2); padding: 3rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--orange); text-decoration: none;
+  }
+  .footer-logo span { color: rgba(255,255,255,0.7); }
+  .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    text-decoration: none; color: rgba(255,255,255,0.45);
+    font-size: 0.8rem; text-transform: uppercase;
+    letter-spacing: 0.08em; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-copy { color: rgba(255,255,255,0.25); font-size: 0.75rem; }
+
+  /* ── TECH PAGE ── */
+  .tech-hero {
+    background: var(--dark); padding: 7rem 4rem 5rem;
+  }
+  .tech-hero .section-inner { max-width: 1100px; margin: 0 auto; }
+  .tech-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    color: var(--white); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1.25rem;
+  }
+  .tech-hero h1 em { color: var(--orange); font-style: italic; }
+  .tech-hero p { color: rgba(250,250,248,0.6); max-width: 560px; font-size: 1.1rem; font-weight: 300; margin-bottom: 2rem; }
+
+  .platform-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px; background: var(--light-2);
+    border: 1px solid var(--light-2);
+  }
+  .platform-card {
+    background: var(--white); padding: 3rem;
+    transition: background 0.2s;
+  }
+  .platform-card:hover { background: var(--light); }
+  .platform-card .step {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem; color: var(--orange-pale);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .platform-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--dark); }
+  .platform-card .sub { font-size: 0.875rem; color: var(--orange); font-weight: 500; margin-bottom: 1rem; }
+  .platform-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+  .platform-card ul { list-style: none; padding: 0; }
+  .platform-card ul li {
+    padding: 0.35rem 0; color: var(--text-muted);
+    font-size: 0.9rem; padding-left: 1rem; position: relative;
+  }
+  .platform-card ul li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--orange); font-size: 0.75rem;
+  }
+
+  .trait-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .trait-card {
+    border: 1px solid var(--light-2); border-radius: 2px;
+    overflow: hidden;
+  }
+  .trait-img {
+    height: 180px; background: var(--light-2);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .trait-img img { width: 100%; height: 100%; object-fit: cover; }
+  .trait-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; background: var(--light-2);
+  }
+  .trait-body { padding: 1.75rem; }
+  .trait-body h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--dark); }
+  .trait-body .trait-sub { font-size: 0.82rem; color: var(--orange); font-weight: 500; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .trait-body p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* Proof points */
+  .proof-band { background: var(--light); padding: 3rem 4rem; }
+  .proof-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 0; }
+  .proof-item {
+    flex: 1; padding: 1.5rem 2rem;
+    border-left: 3px solid var(--light-2);
+    first-child: border-left: none;
+  }
+  .proof-item:first-child { border-left: 3px solid var(--orange); }
+  .proof-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.75rem; color: var(--orange);
+    line-height: 1; margin-bottom: 0.35rem;
+  }
+  .proof-item p { font-size: 0.875rem; color: var(--text-muted); }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    background: var(--light); padding: 7rem 4rem 5rem;
+    border-bottom: 1px solid var(--light-2);
+  }
+  .about-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.15; color: var(--dark);
+    letter-spacing: -0.02em; max-width: 700px;
+  }
+  .about-hero h1 em { color: var(--orange); font-style: italic; }
+  .about-hero p { margin-top: 1.5rem; color: var(--text-muted); font-size: 1.05rem; max-width: 600px; font-weight: 300; line-height: 1.75; }
+
+  .story-section { padding: 6rem 4rem; }
+  .story-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .story-text h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 1.5rem; color: var(--dark); letter-spacing: -0.02em; }
+  .story-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.975rem; line-height: 1.75; }
+  .story-text p strong { color: var(--dark); font-weight: 600; }
+  .story-quote {
+    border-left: 3px solid var(--orange); padding: 1.5rem 2rem;
+    background: var(--orange-pale); margin: 2rem 0;
+  }
+  .story-quote p { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--dark); line-height: 1.4; margin: 0 !important; font-style: italic; }
+
+  .team-section { background: var(--light); padding: 6rem 4rem; }
+  .team-grid {
+    max-width: 1100px; margin: 2.5rem auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .team-card {
+    background: var(--white); padding: 1.75rem;
+    border: 1px solid var(--light-2);
+  }
+  .team-avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--dark-2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .team-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .team-card .role { font-size: 0.8rem; color: var(--orange); font-weight: 500; margin-bottom: 0.75rem; }
+  .team-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 0.75rem; }
+  .team-card a { font-size: 0.78rem; color: var(--orange); text-decoration: none; }
+  .team-card a:hover { text-decoration: underline; }
+
+  /* ── GROWERS PAGE ── */
+  .growers-hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #2d2a1e 100%);
+    padding: 8rem 4rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  .growers-hero::after {
+    content: '';
+    position: absolute; right: -100px; top: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,99,42,0.1) 0%, transparent 70%);
+  }
+  .growers-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    color: var(--white); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1.25rem; position: relative;
+  }
+  .growers-hero p { color: rgba(250,250,248,0.6); font-size: 1.1rem; max-width: 540px; font-weight: 300; position: relative; }
+
+  .nc1-section { padding: 6rem 4rem; background: var(--white); }
+  .nc1-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; }
+  .nc1-label {
+    display: inline-block; background: var(--orange);
+    color: white; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.75rem; border-radius: 2px; margin-bottom: 1.25rem;
+  }
+  .nc1-text h2 { font-family: 'DM Serif Display', serif; font-size: 2.25rem; color: var(--dark); margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .nc1-text p { color: var(--text-muted); font-size: 0.975rem; margin-bottom: 1.25rem; line-height: 1.7; }
+  .benefits-list { list-style: none; padding: 0; }
+  .benefits-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid var(--light-2);
+  }
+  .benefits-list li:last-child { border-bottom: none; }
+  .b-icon {
+    width: 32px; height: 32px; background: var(--orange-pale);
+    border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--orange); font-weight: 700; font-size: 0.75rem;
+  }
+  .b-text strong { display: block; font-size: 0.925rem; font-weight: 600; color: var(--dark); }
+  .b-text span { font-size: 0.85rem; color: var(--text-muted); }
+
+  .coming-soon { background: var(--dark); padding: 5rem 4rem; }
+  .coming-inner { max-width: 1100px; margin: 0 auto; }
+  .coming-soon h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--white); margin-bottom: 2rem; }
+  .coming-tags { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .coming-tag {
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6); padding: 0.6rem 1.25rem;
+    font-size: 0.875rem; border-radius: 2px;
+  }
+
+  /* ── CONTACT PAGE ── */
+  .contact-page { background: var(--white); }
+  .contact-hero { background: var(--dark); padding: 7rem 4rem 5rem; }
+  .contact-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.15; color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .contact-hero h1 em { color: var(--orange); font-style: italic; }
+  .contact-hero p { color: rgba(250,250,248,0.5); margin-top: 1rem; font-size: 1.05rem; font-weight: 300; }
+
+  .contact-form-section { padding: 5rem 4rem; }
+  .contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; }
+  .contact-info h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; color: var(--dark); }
+  .contact-info p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .contact-detail span { font-size: 0.875rem; color: var(--text-muted); }
+  .contact-detail strong { color: var(--dark); }
+
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--dark); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid var(--light-2); border-radius: 2px;
+    font-size: 0.925rem; font-family: 'DM Sans', sans-serif;
+    color: var(--text); background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232,99,42,0.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 140px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    width: 100%; padding: 1rem; background: var(--orange); color: white;
+    border: none; border-radius: 2px; font-size: 0.95rem; font-weight: 500;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .submit-btn:hover { background: #d0561f; transform: translateY(-1px); }
+  .form-success {
+    display: none; background: #f0faf4; border: 1px solid #86efac;
+    padding: 1.5rem; border-radius: 2px; text-align: center;
+    color: #166534; font-size: 0.925rem;
+  }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--light-2); }
+
+  /* Pill / tags */
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--orange-pale); color: var(--orange);
+    font-size: 0.75rem; font-weight: 500; padding: 0.3rem 0.75rem;
+    border-radius: 100px; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Mobile burger */
+  .burger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--dark); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    section, .hero, .tech-hero, .about-hero, .growers-hero, .contact-hero,
+    .nc1-section, .coming-soon, .contact-form-section, .story-section, .team-section,
+    .stats-strip, .proof-band, .cta-band, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .grid-3, .trait-grid, .platform-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .story-inner, .nc1-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .proof-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">Nu<span>Cicer</span></a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+    <a href="#" onclick="showPage('technology')" id="nav-technology">Technology</a>
+    <a href="#" onclick="showPage('growers')" id="nav-growers">Growers</a>
+    <a href="#" onclick="showPage('contact')" class="nav-cta" id="nav-contact">Contact Us</a>
+  </div>
+  <div class="burger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile nav overlay -->
+<div id="mobile-nav" style="display:none;position:fixed;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--light-2);z-index:99;padding:1.5rem;flex-direction:column;gap:1rem;">
+  <a href="#" onclick="showPage('about');toggleMobileNav()" style="font-size:1rem;font-weight:500;color:var(--dark);text-decoration:none;padding:0.5rem 0;border-bottom:1px solid var(--light-2);">About</a>
+  <a href="#" onclick="showPage('technology');toggleMobileNav()" style="font-size:1rem;font-weight:500;color:var(--dark);text-decoration:none;padding:0.5rem 0;border-bottom:1px solid var(--light-2);">Technology</a>
+  <a href="#" onclick="showPage('growers');toggleMobileNav()" style="font-size:1rem;font-weight:500;color:var(--dark);text-decoration:none;padding:0.5rem 0;border-bottom:1px solid var(--light-2);">Growers</a>
+  <a href="#" onclick="showPage('contact');toggleMobileNav()" style="font-size:1rem;font-weight:600;color:var(--orange);text-decoration:none;padding:0.5rem 0;">Contact Us</a>
+</div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Better Crops, by Design</div>
+      <h1>Modern food starts with <em>Better Crops</em></h1>
+      <p>NuCicer unlocks the full potential of nutrient‑dense ingredients — combining natural diversity with advanced predictive breeding to meet the needs of growers, food companies, and consumers.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a class="btn-primary" href="#" onclick="showPage('technology')">Explore Our Platform</a>
+        <a class="btn-outline" href="#" onclick="showPage('contact')" style="color:rgba(250,250,248,0.7);border-color:rgba(250,250,248,0.3);">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat">
+        <span class="stat-num">3×</span>
+        <div class="stat-label">Faster time to market</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5×</span>
+        <div class="stat-label">More data per breeding cycle</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10×</span>
+        <div class="stat-label">Higher throughput with greater accuracy</div>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:var(--white);">
+    <div class="section-inner">
+      <div class="section-label">What We Deliver</div>
+      <h2 class="display" style="max-width:580px;margin-bottom:3rem;">The future is <em>aligned</em> with your needs.</h2>
+      <div class="grid-3">
+        <div class="feat-card">
+          <div class="feat-icon">◆</div>
+          <span class="feat-num">01</span>
+          <h3>Nutrition</h3>
+          <p>Higher protein and fiber. Create simply processed, naturally fortified ingredients without additives or compromise. Our varieties deliver more nutrition per gram, naturally.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">◆</div>
+          <span class="feat-num">02</span>
+          <h3>Taste</h3>
+          <p>Cleaner, more neutral flavor profiles. Create products consumers actually want — without masking, modification, or compromise. Less processing. More of what people want to eat.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">◆</div>
+          <span class="feat-num">03</span>
+          <h3>Reliability</h3>
+          <p>Shorter growing cycles. Greater production reliability. Enable scalable production, improved rotation flexibility, and strong grower economics across diverse environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--light);padding-top:5rem;padding-bottom:5rem;">
+    <div class="section-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <div class="section-label">How We Do It</div>
+          <h2 class="display" style="margin-bottom:1.5rem;">Aligned with <em>your needs</em></h2>
+          <p style="color:var(--text-muted);margin-bottom:2rem;line-height:1.75;">NuCicer's proprietary AI crop design platform combines predictive breeding, natural diversity, and speed breeding infrastructure to design the next generation of high-performance crops.</p>
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+              <div style="width:36px;height:36px;background:var(--orange);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:white;font-size:0.7rem;font-weight:700;">AI</div>
+              <div><strong style="font-size:0.925rem;">Predictive Breeding</strong><p style="font-size:0.875rem;color:var(--text-muted);margin-top:0.2rem;">AI-powered genomic models predict phenotypic outcomes before a seed is planted — compressing the selection cycle by 3×.</p></div>
+            </div>
+            <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+              <div style="width:36px;height:36px;background:var(--dark-2);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--light-2);font-size:0.7rem;font-weight:700;">🌿</div>
+              <div><strong style="font-size:0.925rem;">Natural Diversity</strong><p style="font-size:0.875rem;color:var(--text-muted);margin-top:0.2rem;">We tap wild chickpea relatives to unlock trait combinations never expressed in commercial lines.</p></div>
+            </div>
+            <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+              <div style="width:36px;height:36px;background:var(--dark-2);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--light-2);font-size:0.7rem;font-weight:700;">⚡</div>
+              <div><strong style="font-size:0.925rem;">Speed Breeding</strong><p style="font-size:0.875rem;color:var(--text-muted);margin-top:0.2rem;">Controlled-environment infrastructure lets us run multiple generations per year — turning decades of breeding into a few years.</p></div>
+            </div>
+          </div>
+          <div style="margin-top:2rem;">
+            <a class="btn-primary" href="#" onclick="showPage('technology')">Explore Our Platform →</a>
+          </div>
+        </div>
+        <div style="background:var(--dark);border-radius:2px;padding:3rem;display:flex;flex-direction:column;gap:2rem;">
+          <div style="text-align:center;">
+            <div style="font-family:'DM Serif Display',serif;font-size:3.5rem;color:var(--orange);line-height:1;">50%</div>
+            <div style="font-size:0.875rem;color:rgba(250,250,248,0.5);margin-top:0.35rem;">More protein · 25% lower fat · Same high fiber</div>
+          </div>
+          <div style="height:1px;background:rgba(255,255,255,0.08);"></div>
+          <div style="text-align:center;">
+            <div style="font-family:'DM Serif Display',serif;font-size:3.5rem;color:var(--orange);line-height:1;">2×</div>
+            <div style="font-size:0.875rem;color:rgba(250,250,248,0.5);margin-top:0.35rem;">Consumer preference over market-leading brands</div>
+          </div>
+          <div style="height:1px;background:rgba(255,255,255,0.08);"></div>
+          <div style="text-align:center;">
+            <div style="font-family:'DM Serif Display',serif;font-size:3.5rem;color:var(--orange);line-height:1;">−2wk</div>
+            <div style="font-size:0.875rem;color:rgba(250,250,248,0.5);margin-top:0.35rem;">Shorter growing season with comparable yield</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:5rem;padding-bottom:5rem;">
+    <div class="section-inner">
+      <div class="section-label">Who We Serve</div>
+      <h2 class="display" style="margin-bottom:3rem;">Let us meet <em>your needs</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--light-2);">
+        <div style="background:var(--white);padding:2rem;">
+          <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem;">Growers</div>
+          <h4 style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;color:var(--dark);">Varieties for your crop rotation</h4>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.25rem;">Economic growth, reliable returns, and reduced risk.</p>
+          <a href="#" onclick="showPage('growers')" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:500;">For Growers →</a>
+        </div>
+        <div style="background:var(--white);padding:2rem;">
+          <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem;">Ingredient Manufacturers</div>
+          <h4 style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;color:var(--dark);">Consistent, high-quality raw material</h4>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.25rem;">Improved efficiency with raw material that simplifies formulation.</p>
+          <a href="#" onclick="showPage('technology')" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:500;">Our Technology →</a>
+        </div>
+        <div style="background:var(--white);padding:2rem;">
+          <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem;">Food Companies</div>
+          <h4 style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;color:var(--dark);">Simplified formulations</h4>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.25rem;">Meet consumer needs with improved flavor and nutrition, naturally.</p>
+          <a href="#" onclick="showPage('contact')" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:500;">Let's Talk →</a>
+        </div>
+        <div style="background:var(--white);padding:2rem;">
+          <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:0.75rem;">Seed Companies</div>
+          <h4 style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;color:var(--dark);">Accelerated genetic development</h4>
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.25rem;">Cutting cycle time by 3× with trusted partners committed to performance.</p>
+          <a href="#" onclick="showPage('technology')" style="font-size:0.8rem;color:var(--orange);text-decoration:none;font-weight:500;">Our Platform →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Let us meet your needs.</h2>
+    <p>Whether you're a grower, processor, or global food brand — NuCicer is ready to build the ingredient solution your supply chain demands.</p>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Let's Talk.</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Nu<span>Cicer</span></div>
+        <div class="footer-tagline">Better Crops, by Design.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('technology')">Technology</a>
+        <a href="#" onclick="showPage('growers')">Growers</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 NuCicer. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ TECHNOLOGY PAGE ═══════════════ -->
+<div id="page-technology" class="page">
+  <div class="tech-hero">
+    <div class="section-inner">
+      <div class="section-label" style="color:var(--orange);">NuCicer's Platform</div>
+      <h1>Built to <em>design</em>,<br>not just discover</h1>
+      <p>NuCicer is redefining how crops are built. Our AI-driven crop design platform combines traditional cross breeding with predictive modeling, natural diversity, and rapid iteration to create better crops with targeted performance — before they ever reach the field.</p>
+      <a class="btn-primary" href="#" onclick="showPage('contact')">Let's Talk Crop Design →</a>
+    </div>
+  </div>
+
+  <div class="proof-band">
+    <div class="proof-inner">
+      <div class="proof-item">
+        <div class="proof-num">3×</div>
+        <p>Faster time to market</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">5×</div>
+        <p>More data per breeding cycle</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">10×</div>
+        <p>Higher throughput with greater accuracy</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Why We Built It</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+        <div>
+          <h2 class="display" style="margin-bottom:1.5rem;">Better outcomes start <em>at the seed.</em></h2>
+        </div>
+        <div>
+          <p style="color:var(--text-muted);font-size:1.05rem;line-height:1.75;margin-bottom:1rem;">We built our platform to solve downstream challenges, upstream.</p>
+          <p style="color:var(--text-muted);line-height:1.75;margin-bottom:1.5rem;">When crops are intentionally designed for performance, everything improves — flavor, nutrition, economics, and supply stability.</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:1rem;font-weight:500;color:var(--dark);">
+              <span style="color:var(--orange);font-weight:700;">—</span> No trade-offs.
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:1rem;font-weight:500;color:var(--dark);">
+              <span style="color:var(--orange);font-weight:700;">—</span> No workarounds.
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:1rem;font-weight:500;color:var(--dark);">
+              <span style="color:var(--orange);font-weight:700;">—</span> Just better inputs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section style="background:var(--light);">
+    <div class="section-inner">
+      <div class="section-label">Dynamic Trait Design</div>
+      <h2 class="display" style="margin-bottom:0.75rem;">Complex traits and value chain optimization.</h2>
+      <p style="color:var(--text-muted);margin-bottom:3rem;font-size:1.05rem;">Designed together with NuCicer's platform.</p>
+      <div class="trait-grid">
+        <div class="trait-card">
+          <div class="trait-img trait-img-placeholder">🌾</div>
+          <div class="trait-body">
+            <div class="trait-sub">Protein</div>
+            <h3>Higher protein. Lower fat. Built in.</h3>
+            <p>Deliver nutrient density at the crop level — reducing reliance on downstream processing and added ingredients.</p>
+          </div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-img trait-img-placeholder">🍽</div>
+          <div class="trait-body">
+            <div class="trait-sub">Flavor</div>
+            <h3>Cleaner, more neutral profiles.</h3>
+            <p>Create products consumers actually want, without masking, modification, or compromise.</p>
+          </div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-img trait-img-placeholder">📅</div>
+          <div class="trait-body">
+            <div class="trait-sub">Early Maturity</div>
+            <h3>Shorter growing cycles. Greater reliability.</h3>
+            <p>Enable scalable production, improved rotation flexibility, and strong grower economics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-label">The Platform</div>
+      <h2 class="display" style="margin-bottom:0.75rem;">NuCicer's Platform</h2>
+      <p style="color:var(--text-muted);margin-bottom:3rem;max-width:560px;">An integrated system to design, predict, and deliver better crops — faster.</p>
+      <div class="platform-grid">
+        <div class="platform-card">
+          <div class="step">01</div>
+          <h3>Capture Reality at Scale</h3>
+          <div class="sub">Build the most complete dataset to explore new possibilities.</div>
+          <ul>
+            <li>Remote sensing, drones, imaging, NIR</li>
+            <li>High-resolution phenotyping across environments</li>
+          </ul>
+        </div>
+        <div class="platform-card">
+          <div class="step">02</div>
+          <h3>Decode Genetic Potential</h3>
+          <div class="sub">Unlock the full range of natural diversity.</div>
+          <ul>
+            <li>Seed chipping + genomic arrays</li>
+            <li>Pan-genome assemblies</li>
+          </ul>
+        </div>
+        <div class="platform-card">
+          <div class="step">03</div>
+          <h3>Predict What Will Work</h3>
+          <div class="sub">Design outcomes before they're grown.</div>
+          <ul>
+            <li>AI-driven genomic prediction</li>
+            <li>Multi-trait optimization across environments</li>
+          </ul>
+        </div>
+        <div class="platform-card">
+          <div class="step">04</div>
+          <h3>Optimize for High-Value Outcomes</h3>
+          <div class="sub">Maximize total system value — not a single trait.</div>
+          <ul>
+            <li>Nutrition, yield, flavor, and cost — aligned</li>
+            <li>Designed for supply chain efficiency</li>
+          </ul>
+        </div>
+        <div class="platform-card" style="grid-column:1/-1;display:flex;gap:3rem;align-items:center;">
+          <div style="flex:0 0 auto;">
+            <div class="step">05</div>
+          </div>
+          <div>
+            <h3>Iterate with Intention</h3>
+            <div class="sub">Move from idea to market faster.</div>
+            <ul style="display:flex;gap:2rem;flex-wrap:wrap;">
+              <li>Accelerated speed breeding</li>
+              <li>Rapid optimization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Ready to design better crops?</h2>
+    <p>Let's talk about how NuCicer's platform can deliver targeted performance for your supply chain.</p>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Let's Talk Crop Design →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Nu<span>Cicer</span></div>
+        <div class="footer-tagline">Better Crops, by Design.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('technology')">Technology</a>
+        <a href="#" onclick="showPage('growers')">Growers</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 NuCicer. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-inner">
+      <div class="section-label">About NuCicer</div>
+      <h1>Every crop should deliver more —<br><em>by design.</em></h1>
+      <p style="margin-top:1.5rem;color:var(--text-muted);font-size:1.05rem;max-width:580px;font-weight:300;line-height:1.75;">Food doesn't start in the kitchen.<br>It starts with the seed.</p>
+      <p style="margin-top:1rem;color:var(--text-muted);font-size:1.05rem;max-width:600px;font-weight:300;line-height:1.75;">We believe the crops behind our food should do more — for nutrition, for the planet, and for the consumers that depend on them.</p>
+      <p style="margin-top:1rem;color:var(--dark);font-size:1.05rem;font-weight:500;">So we're redesigning them.</p>
+    </div>
+  </div>
+
+  <div class="story-section">
+    <div class="story-inner">
+      <div class="story-text">
+        <div class="section-label">Our Story</div>
+        <h2>Modern food is built on a legacy foundation.</h2>
+        <p>Modern food is built on a legacy foundation of crops — wheat, corn, rice — optimized for yield and scale. They deliver calories and are inherently starch-heavy. So we work around the starch constraint with processing, additives, and formulation.</p>
+        <p>If we want food that is higher in protein, fiber-rich, cleaner, and better tasting, we have to start with better crops.</p>
+        <p>NuCicer was spun out of UC Davis with a simple question:</p>
+        <div class="story-quote">
+          <p>What if we breed crops to make better food?</p>
+        </div>
+        <p>We started with chickpea — naturally nutrient-dense, but historically bred for appearance resulting in "the white bread of chickpea". Leveraging untapped wild diversity and breeding with intention, we developed a new class of high-protein chickpeas designed to deliver more from the start.</p>
+      </div>
+      <div class="story-text">
+        <div class="section-label" style="margin-top:2.5rem;">A Platform Built to Design</div>
+        <h2>Unlocking chickpea's full potential</h2>
+        <p>In the process of unlocking chickpea's full potential, we developed a new integrated system to design crops — combining predictive breeding, natural diversity, and rapid testing infrastructure.</p>
+        <p>A platform built not just to improve crops —<br><strong>but to design them for specific system outcomes.</strong></p>
+        <div style="margin-top:2rem;padding:2rem;background:var(--light);border-radius:2px;">
+          <div class="section-label">Every crop should deliver more — by design.</div>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.75rem;line-height:1.7;">Food doesn't start in the kitchen. It starts with the seed. We believe the crops behind our food should do more — for nutrition, for the planet, and for the consumers that depend on them.</p>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.75rem;font-style:italic;font-weight:500;">So we're redesigning them.</p>
+        </div>
+        <div style="margin-top:2rem;">
+          <a class="btn-primary" href="#" onclick="showPage('contact')">Let's Talk.</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-inner">
+      <div class="section-label">Our Team</div>
+      <h2 class="display" style="margin-bottom:0.5rem;">The people behind<br><em>the platform</em></h2>
+      <p style="color:var(--text-muted);margin-bottom:0;">World-class scientists, breeders, and operators united around a single mission.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:#E8632A;">KC</div>
+        <h4>Kathryn Cook</h4>
+        <div class="role">Co-Founder & CEO</div>
+        <p>Leading NuCicer's mission to redesign crops for better food. Expert in crop commercialization and food system innovation.</p>
+        <a href="https://www.linkedin.com/in/kathryn-cook" target="_blank">LinkedIn →</a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#2C2C27;">SM</div>
+        <h4>Sean MacEachern</h4>
+        <div class="role">Co-Founder & CSO</div>
+        <p>Chickpea breeding and genomics expert. Leads NuCicer's crop design science and platform development.</p>
+        <a href="https://www.linkedin.com/in/sean-maceachern" target="_blank">LinkedIn →</a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#3E3E38;">RM</div>
+        <h4>Rick Mignella</h4>
+        <div class="role">Head of Operations</div>
+        <p>Drives operational excellence across NuCicer's breeding programs and supply chain partnerships.</p>
+        <a href="https://www.linkedin.com/in/rick-mignella" target="_blank">LinkedIn →</a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#E8632A;">DC</div>
+        <h4>Doug Cook</h4>
+        <div class="role">Scientific Advisor</div>
+        <p>UC Davis Professor and world-renowned legume geneticist. Co-founder and scientific foundation of NuCicer.</p>
+        <a href="https://www.linkedin.com/in/douglas-cook" target="_blank">LinkedIn →</a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#2C2C27;">JS</div>
+        <h4>Jerry Steiner</h4>
+        <div class="role">Board Director</div>
+        <p>Former EVP at Monsanto. Brings deep experience in agriculture, innovation strategy, and global food systems.</p>
+        <a href="https://www.linkedin.com/in/jerry-steiner" target="_blank">LinkedIn →</a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#3E3E38;">CB</div>
+        <h4>Carsten Boers</h4>
+        <div class="role">Board Director</div>
+        <p>Global agriculture executive with extensive experience in crop development, seed markets, and commercialization.</p>
+        <a href="https://www.linkedin.com/in/carsten-boers" target="_blank">LinkedIn →</a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#E8632A;">PA</div>
+        <h4>Paimun Amini</h4>
+        <div class="role">Investor / Advisor</div>
+        <p>Agri-food venture investor with a track record backing transformative food and agriculture companies.</p>
+        <a href="https://www.linkedin.com/in/paimun-amini" target="_blank">LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <h2>Let's redesign what's possible.</h2>
+    <p>Better food starts with better crops.</p>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Let's Talk.</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Nu<span>Cicer</span></div>
+        <div class="footer-tagline">Better Crops, by Design.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('technology')">Technology</a>
+        <a href="#" onclick="showPage('growers')">Growers</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 NuCicer. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ GROWERS PAGE ═══════════════ -->
+<div id="page-growers" class="page">
+  <div class="growers-hero">
+    <div class="section-inner">
+      <div class="section-label" style="color:var(--orange);">For Growers</div>
+      <h1>Welcome Growers!</h1>
+      <p>NuCicer is actively investing in breeding improved chickpea varieties — designed to deliver real economic value at the farm level.</p>
+    </div>
+  </div>
+
+  <div class="nc1-section">
+    <div class="nc1-inner">
+      <div class="nc1-text">
+        <div class="nc1-label">Launched 2024</div>
+        <h2>Introducing NC-1</h2>
+        <p>NuCicer's initial product, NC-1, delivers meaningful agronomic advantages designed to improve grower economics and reduce production risk.</p>
+        <div style="margin-top:2rem;">
+          <a class="btn-primary" href="#" onclick="showPage('contact')">Learn More About NC-1 →</a>
+        </div>
+      </div>
+      <div>
+        <ul class="benefits-list">
+          <li>
+            <div class="b-icon">📅</div>
+            <div class="b-text">
+              <strong>90–95 day maturity</strong>
+              <span>10–14 day advantage over standard varieties</span>
+            </div>
+          </li>
+          <li>
+            <div class="b-icon">💧</div>
+            <div class="b-text">
+              <strong>Quick natural dry-down avoids:</strong>
+              <span style="display:block;margin-top:0.35rem;">— Glyphosate market limitations</span>
+              <span style="display:block;">— Application costs</span>
+            </div>
+          </li>
+          <li>
+            <div class="b-icon">✅</div>
+            <div class="b-text">
+              <strong>Comparable yield</strong>
+              <span>Maintain expected yield performance with all the added advantages</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="coming-soon">
+    <div class="coming-inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <div class="section-label" style="color:var(--orange);">Coming Soon</div>
+          <h2>The next generation of<br>NuCicer varieties</h2>
+          <p style="color:rgba(250,250,248,0.5);font-size:0.95rem;margin-top:1rem;">We're actively developing the next wave of improved chickpea varieties to give growers even more options.</p>
+          <div class="coming-tags">
+            <div class="coming-tag">Kabuli types (preferred size, shape, and color for most processors)</div>
+            <div class="coming-tag">Higher yields</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:2.5rem;border-radius:2px;">
+          <p style="color:rgba(250,250,248,0.75);font-size:1.05rem;margin-bottom:1.5rem;font-weight:500;">Interested in learning more about NC-1?</p>
+          <a class="btn-primary" href="#" onclick="showPage('contact')">Click here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Nu<span>Cicer</span></div>
+        <div class="footer-tagline">Better Crops, by Design.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('technology')">Technology</a>
+        <a href="#" onclick="showPage('growers')">Growers</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 NuCicer. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<div id="page-contact" class="page contact-page">
+  <div class="contact-hero">
+    <div class="section-inner">
+      <h1>Better crops,<br>Better ingredients,<br><em>Better foods</em></h1>
+      <p style="color:rgba(250,250,248,0.6);margin-top:1rem;font-size:1.15rem;">Start with us.</p>
+    </div>
+  </div>
+
+  <div class="contact-form-section">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <h3>Let's talk</h3>
+        <p>Fill in the form and we'll be in touch. Or reach us directly at <strong>hello@NuCicer.com</strong></p>
+        <div class="contact-detail" style="margin-top:1.25rem;">
+          <span>✉</span>
+          <span><strong>hello@NuCicer.com</strong></span>
+        </div>
+        <div style="margin-top:2.5rem;padding:2rem;background:var(--light);border-radius:2px;">
+          <div class="section-label">What to expect</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;">
+            <div style="font-size:0.875rem;color:var(--text-muted);">→ Response within 1 business day</div>
+            <div style="font-size:0.875rem;color:var(--text-muted);">→ Brief discovery call to understand your needs</div>
+            <div style="font-size:0.875rem;color:var(--text-muted);">→ Tailored proposal for your use case</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div id="contact-form-wrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="fname" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lname" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="jane@company.com">
+          </div>
+          <div class="form-group">
+            <label>Company / Organization</label>
+            <input type="text" id="company" placeholder="Company name">
+          </div>
+          <div class="form-group">
+            <label>I Am A</label>
+            <select id="role">
+              <option value="">Select your role...</option>
+              <option>Grower</option>
+              <option>Ingredient Manufacturer</option>
+              <option>Food Company</option>
+              <option>Seed Company</option>
+              <option>Investor</option>
+              <option>Researcher / Academic</option>
+              <option>Media</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" placeholder="Tell us about what you're working on and how NuCicer might help..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">✓</div>
+          <strong>Message sent!</strong>
+          <p style="margin-top:0.5rem;color:#166534;">Thank you for reaching out. Our team will be in touch within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Nu<span>Cicer</span></div>
+        <div class="footer-tagline">Better Crops, by Design.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('about')">About</a>
+        <a href="#" onclick="showPage('technology')">Technology</a>
+        <a href="#" onclick="showPage('growers')">Growers</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 NuCicer. All rights reserved.</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  var el = document.getElementById('nav-' + name);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+  return false;
+}
+
+function toggleMobileNav() {
+  var mn = document.getElementById('mobile-nav');
+  mn.style.display = mn.style.display === 'none' ? 'flex' : 'none';
+}
+
+function submitForm() {
+  var fname = document.getElementById('fname').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var message = document.getElementById('message').value.trim();
+  if (!fname || !email || !message) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+  var subject = encodeURIComponent('NuCicer Website Inquiry');
+  var body = encodeURIComponent(
+    'Name: ' + document.getElementById('fname').value + ' ' + document.getElementById('lname').value + '\n' +
+    'Email: ' + email + '\n' +
+    'Company: ' + document.getElementById('company').value + '\n' +
+    'Role: ' + document.getElementById('role').value + '\n\n' +
+    'Message:\n' + message
+  );
+  window.location.href = 'mailto:hello@NuCicer.com?subject=' + subject + '&body=' + body;
+  document.getElementById('contact-form-wrap').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
